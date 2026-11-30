@@ -504,6 +504,8 @@
     var p = parse(), v = null;
     // La búsqueda se conserva al abrir un artículo (para volver a resultados y precargar el reporte).
     if (p.r === '' || p.r === 'categoria' || p.r === 'resuelto') lastQuery = '';
+    // El inicio se muestra con la dirección limpia, sin #/.
+    if (p.r === '' && location.hash) history.replaceState(null, '', location.pathname + location.search);
     if (p.r === '') v = viewHome();
     else if (p.r === 'categoria') v = viewCategory(p.arg);
     else if (p.r === 'articulo') v = viewArticle(p.arg);
